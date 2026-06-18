@@ -1,0 +1,17 @@
+{
+  "name": "cimon-common-plugin",
+  "owner": {
+    "name": "CIMON Lab"
+  },
+  "metadata": {
+    "description": "CIMON common plugin marketplace",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "common",
+      "source": "./plugins/common",
+      "description": "Common plugin settings"
+    }
+  ]
+}

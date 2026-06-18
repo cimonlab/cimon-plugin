@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell",
+            "args": ["-NonInteractive", "-Command", "Get-Content 'plugins/common/skills/karpathy-guidelines/SKILL.md'"],
+            "timeout": 10,
+            "statusMessage": "karpathy-guidelines loading"
+          }
+        ]
+      }
+    ]
+  }
+}
