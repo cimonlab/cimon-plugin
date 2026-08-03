@@ -1,0 +1,22 @@
+{
+  "name": "common",
+  "version": "0.1.0",
+  "description": "CIMON Common Plugin",
+  "author": {
+    "name": "CIMON Lab"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CIMON Common",
+    "shortDescription": "CIMON shared development guidelines",
+    "longDescription": "Shared development guidelines for CIMON product projects.",
+    "developerName": "CIMON Lab",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Apply CIMON common development guidelines to this task."
+    ]
+  }
+}
