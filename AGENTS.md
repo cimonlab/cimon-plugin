@@ -1,14 +1,16 @@
 # CIMON Harness 작업 지침
 
-이 저장소는 CIMON 사내 AI 협업 하네스 자산을 Claude Code plugin marketplace 형식으로 배포하는 중앙 저장소다. 현재 `common` 플러그인 하나를 운영한다.
+이 저장소는 CIMON 사내 AI 협업 하네스 자산을 Claude Code와 Codex plugin marketplace 형식으로 배포하는 중앙 저장소다. 현재 `common` 플러그인 하나를 운영한다.
 
 ## 저장소 구조
 
 ```text
+.agents/plugins/marketplace.json       # Codex marketplace 선언
 .claude-plugin/marketplace.json       # marketplace 선언
 .claude/settings.json                 # Claude Code 세션 훅 설정
 plugins/common/                       # common plugin 루트
 ├─ .claude-plugin/plugin.json         # plugin 메타데이터
+├─ .codex-plugin/plugin.json          # Codex plugin 메타데이터
 ├─ skills/                            # 내부 절차 자산
 └─ hooks/hooks.json                   # SessionStart 훅
 docs/RELEASE-NOTES.md                 # 릴리스 노트
@@ -32,4 +34,26 @@ docs/RELEASE-NOTES.md                 # 릴리스 노트
 
 ## Claude Code 플러그인 사용
 
-이 저장소의 배포 대상은 Claude Code plugin marketplace다. 설치와 업데이트 절차는 `CLAUDE.md` 및 각 README에 있는 프로젝트별 명령을 따른다.
+Claude Code 설치와 업데이트 절차는 `CLAUDE.md` 및 각 README에 있는 프로젝트별 명령을 따른다.
+
+## Codex 플러그인 적용
+
+Codex 사용자는 GitHub 저장소를 marketplace로 등록한 뒤 `common` 플러그인을 설치한다.
+
+```powershell
+codex plugin marketplace add https://github.com/cimonlab/cimon-plugin.git --sparse .agents/plugins --sparse plugins/common
+```
+
+등록 후 설치와 확인은 다음 명령을 사용한다.
+
+```powershell
+codex plugin add common@cimon-common-plugin
+codex plugin list
+```
+
+marketplace를 갱신한 뒤에는 `common` 플러그인을 다시 설치하고 새 Codex 대화에서 동작을 확인한다.
+
+```powershell
+codex plugin marketplace upgrade cimon-common-plugin
+codex plugin add common@cimon-common-plugin
+```
